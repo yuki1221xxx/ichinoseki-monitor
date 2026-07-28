@@ -72,3 +72,18 @@
 /* Speed value final fit */
 .speed-metrics{gap:0}
 .speed-metrics strong,.speed-metrics>div:nth-child(2) strong{font-size:clamp(21px,1.6vw,27px);line-height:1}
+/* Warning and river panel readability */
+.warnings .panel-title h2,.river-levels .panel-title h2{font-size:13px}
+.warnings .panel-title>span,.river-levels .panel-title>span{font-size:9px;font-weight:700}
+.warning-content{gap:6px;padding:6px 8px}
+.warning-badge{min-height:29px;padding:4px 9px;font-size:12px}
+.warning-none{padding:6px 11px;font-size:13px}
+.data-footer{padding:0 7px;font-size:9px;font-weight:700}
+.river-content{gap:3px;padding:4px}
+.river-row{grid-template-columns:minmax(0,1fr) auto 70px;gap:2px 7px;padding:4px 6px}
+.river-name strong{font-size:12px}
+.river-name small{font-size:9px}
+.river-value{font-size:22px}
+.river-value small{font-size:10px}
+.river-change{font-size:11px}
+.river-standard{font-size:8px}
