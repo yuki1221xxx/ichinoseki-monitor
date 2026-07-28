@@ -1,0 +1,211 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja" dir="ltr">
+<head>
+	<meta http-equiv="content-language" content="ja">
+	<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="Pragma" content="no-cache" />
+	<meta http-equiv="Cache-Control" content="no-cache" />
+	<meta http-equiv="expires" content="Sun, 10 Jan 1990 01:01:01 GMT" />
+	<meta http-equiv="description" content="県内の主要道路に設置されたライブカメラ映像の他、通行規制情報を提供" />
+	<meta http-equiv="keywords" content="iwate,岩手,道路,情報,状況,峠,ライブカメラ,定点観測" />
+<script type="text/javascript">
+	<!--
+		document.cookie = "xlk@douro_com_visit=2026-07-28;expires=Wed, 29-Jul-2026 22:53:12";
+	-->
+	</script>
+	<script type="text/javascript">
+	<!--
+		document.cookie = "xlk@douro_top_visit=2026-07-28;expires=Wed, 29-Jul-2026 22:53:12";
+	-->
+	</script>
+	
+	<link href="./css/layout.css?20225180900" rel="stylesheet" type="text/css" />
+	<link href="./css/information_emergency.css?2023011011" rel="stylesheet" type="text/css" />
+	<style type="text/css">
+<!--
+.zoom_map_link {
+	color: #840000;
+	text-decoration: underline;
+	cursor: pointer
+}
+-->
+	</style>
+	<link 
+		rel="stylesheet"
+		href="https://unpkg.com/leaflet@1.5.1/dist/leaflet.css"
+		integrity="sha512-xwE/Az9zrjBIphAcBb3F6JVqxf46+CDLwfLMHloNu6KEQCAWi6HcDUbeOfBIptF7tcCzusKFjFw2yuvEpDL9wQ=="
+		crossorigin=""
+	/>
+	<script
+		src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js"
+		integrity="sha512-GffPMF3RvMeYyc1LWMHtK8EbPv0iNZ8/oTtHPx9/cc2ILxQ+u905qIwdpULaqDkyBKgOaB57QTMg7ztg8Jm2Og=="
+		crossorigin=""
+	></script>
+	<script type="text/javascript" src="js/marquee.js"></script>
+	<script type="text/javascript" src="js/s2map003.js?var=202606"></script>
+	<script type="text/javascript" src="js/downloadxml.js"></script>
+	<link href="//code.jquery.com/ui/1.9.2/themes/base/jquery-ui.css" rel="stylesheet" type="text/css"/>
+	<script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js" type="text/javascript" ></script>
+	<script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js" type="text/javascript"></script>
+	<script type="text/javascript" src="js/tools.js"></script>
+	<title>地図表示　-　岩手県道路情報提供サービス</title>
+</head>
+<body onload="initialize_body_iframe();">
+<div id="wrapper">
+			<div id="header">
+			<div id="cgi_counter" align="right">
+				<img src="./pageview/count.php?t=1785246792" alt="カウンタ" />
+			</div>
+			<h1>岩手県道路情報提供サービス</h1>
+			<div id="telop">
+				<iframe id="info_iframe" width="96" height="76" scrolling="no" frameborder="0" src="info.php" onload="initialize_body_iframe();"></iframe><br/>
+			</div>
+			<div id="telop_e">
+			</div>
+			<div id="header_telop1">
+			</div>
+			<div id="header_telop2"><span id='information_tag'>
+　<span style='color: #ff0000;'>システム障害のため一部箇所で画像更新停止中です。ご不便をお掛けし申し訳ございません。</span>			</span></div>
+<script>
+	$(function() {
+		prevAdjustInfo() ;
+	})
+</script>
+		</div>
+
+	<div id="container">
+		<div id="regulate_information" style="display:none;">
+			<span id="regulate_information_detail">
+			</span>
+		</div>
+		<div id="main_content">
+			<div id="left_nav">
+								<div class=nav_button_list>
+					<div class=nav_button>
+						<a class=button_0001 href = "index.shtml"></a>
+					</div>
+					<div class=nav_button>
+						<a class=button_0002 href = "allcamera.shtml"></a>
+					</div>
+					<div class=nav_button>
+						<a class=button_0011 href="#" onclick="var w=window.open();w.location.href='./urgency.php';return false;"></a>
+					</div>
+					<div class=nav_button>
+						<a class=button_0003 href = "kisei.shtml"></a>
+					</div>
+					<div class=nav_button>
+						<a class=button_0004 href = "closure.shtml"></a>
+					</div>
+					<div class=nav_button>
+						<a class=button_0005 href="#" onclick="newWindowOpen('6', 'http://www.josetu.jp/iwate/public/snowobs.aspx', true); return false;"></a>
+					</div>
+					<div class=nav_button>
+	<a class="special_menu_button_wrap button_green two" id="pdfopen" onclick="newWindowOpen(16, 'https://www.pref.iwate.jp/kendozukuri/kendoseibi/news/sns/index.html', true); return false;">美しい県土づくり　　　<br>NEWS</a>
+</div>
+<div class=nav_button>
+	</div>
+<div class=nav_button>
+	</div>
+<div class=nav_button>
+	<a class="special_menu_button_wrap button_green two" id="pdfopen" onclick="newWindowOpen(19, 'https://www.pref.iwate.jp/kendozukuri/douro/bicycle/1056174.html', true); return false;">いわてサイクル　　　　<br>ステーション</a>
+</div>
+
+					<div class=nav_button>
+						<a class=button_0021 href="//www.e-nexco.co.jp/" target="_blank"></a>
+					</div>
+					<div class=nav_button>
+						<a class=button_0016 href="//www.jartic.or.jp/" target="_blank"></a>
+					</div>
+					<div class=nav_button>
+						<a class=button_0008 class ="two" id="pdfopen" onclick="newWindowOpen('0', './img/pdf/TwitterGuide.pdf', true); return false;"></a>
+					</div>
+					<div class=nav_button>
+						<a class=button_0007 href = "link.shtml"></a>
+					</div>
+				</div>
+
+			</div>
+			<div id="main_container" style="width:680px;height:840px;">
+				loading.
+			</div><!--main_container-->
+			<div id="r_side" style="text-align:center;">
+<!-- ---------- レイヤー操作領域 -->
+				<img class="pref_map" src="img/smallmap.png" usemap="#smallmap2"  alt="岩手県広域振興局エリア" height="200">
+				<map name="smallmap2">
+					<area shape="poly" coords="42,29,74,51,80,42,95,51,97,62,81,94,85,103,72,111,31,99,36,95,30,86,36,80,27,68,3,68,3,44,36,44" alt="内陸北部" title="内陸北部" onclick="javascript:locateMap(40.000267972646796,141.15371704101562,10);">
+					<area shape="poly" coords="51,34,54,29,59,20,89,16,104,6,110,17,161,17,161,44,128,59,95,51,80,42,74,51" alt="沿岸北部" title="沿岸北部" onclick="javascript:locateMap(40.060205515704595,141.48056030273437,10);">
+					<area shape="poly" coords="128,59,133,72,161,72,161,121,131,121,130,126,137,134,120,158,106,167,94,165,82,148,103,135,105,118,85,103,81,94,97,62,95,51" alt="沿岸南部" title="沿岸南部" onclick="javascript:locateMap(39.33164191202316,141.64981842041016,10);">
+					<area shape="poly" coords="31,99,72,111,85,103,105,118,103,135,82,148,94,165,87,188,79,184,74,192,60,186,60,178,50,178,30,170,26,139,3,139,3,113,23,113" alt="内陸南部" title="内陸南部" onclick="javascript:locateMap(39.28648268048973,141.11251831054687,10);">
+				</map>
+				<form>
+	<input type="hidden" id="mode" value="summer">
+	<p class="exp_index">■アイコンの操作について</p>
+	<p class="kuro">ご覧になりたい情報にチェックを入れてください。<br>アイコンをクリックすると各種情報が表示されます。</p>
+	<p class="kuro"><input type="checkbox" name="check01" id="check01" onclick="addKinkyuKisei();"><label for="check01">災害による通行止め</label><br>
+	<input type="checkbox" name="check02" id="check02" onclick="addKoujiKisei();"><label for="check02">工事による通行止め</label><br>
+	<input type="checkbox" name="check03" id="check03" onclick="addCameraIwate();"><label for="check03">岩手県管理カメラ</label><br>
+	<input type="checkbox" name="check04" id="check04" onclick="addCameraKokudo();"><label for="check04">国交省管理カメラ</label><br>
+	<input type="checkbox" name="check05" id="check05" onclick="addWinterKisei();"><label for="check05">冬期通行止</label></p>
+	<p class="kuro">片側交互通行等の情報はメニューの「工事による通行規制情報」から確認いただけます。</p>
+</form>
+
+				<!--<INPUT type="image" src="./img/button/bt_jyosetsu.gif" id="pdfopen" onclick="var w=window.open();w.location.href='./img/pdf/clearofsnow_h25.pdf';">
+				<br />-->
+				<!--<p class="kuro"><img src="/img/new4.gif">　 <font size="2">お知らせ</font><br>「八幡平アスピーテライン（県道23号）見返峠」に道路監視カメラを新設いたしました。<br>「冬期通行止」までの間、閲覧可能ですので地図上のアイコンをクリックしてご覧下さい。<br>(注：夜間を除く)</p><br>-->
+				<div id="hanrei_closed">
+					<p class="exp_index">■地図上表記の凡例について<br /></p>
+					<p class="kuro">
+					<img src="img/camera.png" width="20" height="20" alt="県のカメラ" />岩手県が管理するカメラ<br />
+					<img src="img/camera2.png" width="20" height="20" alt="国のカメラ" />国土交通省が管理するカメラ<br />
+					<!-- camera --><!-- コメント部分をreplaceする -->
+					<!-- new --><!-- コメント部分をreplaceする -->
+					<!-- closed --><!-- コメント部分をreplaceする -->
+					<!-- closed3 --><!-- コメント部分をreplaceする -->
+					<!-- closed2 --><!-- コメント部分をreplaceする -->
+					<!-- kouji1 --><!-- コメント部分をreplaceする -->
+					<!-- kouji2 --><!-- コメント部分をreplaceする -->
+					<!-- kouji3 --><!-- コメント部分をreplaceする -->
+					<!-- kouji4 --><!-- コメント部分をreplaceする -->
+					<!-- kouji5 --><!-- コメント部分をreplaceする -->
+					<!-- special_car_closed --><!-- コメント部分をreplaceする -->
+					<!-- other --><!-- コメント部分をreplaceする -->
+					<!-- winter1 --><!-- コメント部分をreplaceする -->
+					<!-- winter2 --><!-- コメント部分をreplaceする -->
+					<!-- winter3 --><!-- コメント部分をreplaceする -->
+					<img src="img/expway.gif" width="40" height="15" alt="高速" />高速道路<br />
+					<img src="img/n_road.gif" width="40" height="18" alt="国道" />国道<br />
+					<img src="img/p_road.gif" width="40" height="18" alt="県道" />主要地方道<br />
+					表示されていない道路等は、地図を拡大することで表示されます。</p>
+				</div>
+				<img src="pageview/count.php?view_type=2">
+			</div>
+		</div>
+		<div id="footer">
+			<a href="infomation.shtml">ご利用ガイド</a>　/　<a href="#" onclick="newWindowOpen('12', 'https://www.pref.iwate.jp/soshiki/kendo/1016070.html', false);">お問い合わせ</a>　/　<a href="faq.shtml">よくある質問</a>　/　<a href="atlink.shtml">リンクについて</a>
+<p>岩手県県土整備部道路環境課</p>
+		</div><!--content-->
+	</div>
+</div>
+<div id='information_wrap' class='display_none'>
+	<div id='info_panel' class=''>
+		<p id='info_title'>岩手県道路情報提供サービス　インフォメーション</p>
+		<textarea id='tx_information' readonly></textarea>
+		<br>
+		<label id='lb_information_confirm' for='cb_information_confirm'><input type='checkbox' value='' class='ope_checkbox' id='cb_information_confirm' />確認しました</label>
+		<br>
+		<input type='button' value='閉じる' class='ope_button' id='bt_information_close' onclick='javascript:void(0);' disabled />
+	</div>
+	<div id='hidden'>
+		<input type='hidden' value='0' id='information_visibled' name='information_visibled' />
+		<input type='hidden' value='3600' id='information_period' name='information_period' />
+		<input type='hidden' value='2023-02-06 22:50:32' id='information_lastupdated' name='information_lastupdated' />
+		<input type='hidden' value='/' id='information_cookie_path' name='information_cookie_path' />
+		<input type='hidden' value='prod@' id='information_cookie_base_name' name='information_cookie_base_name' />
+	</div>
+</div>
+
+</body>
+<script type="text/javascript" src="js/information_emergency.js?var=2023011115"></script>
+</html>
