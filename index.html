@@ -2,8 +2,8 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b10">
 <meta name="description" content="一関市東山町付近の常時表示用災害情報モニター"><title>一関・東山 災害情報モニター</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="app.js" defer></script></head><body>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=20260729-2">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="app.js?v=20260729-2" defer></script></head><body>
 <header class="topbar"><h1><b aria-hidden="true">防</b> 一関・東山 災害情報モニター</h1><div class="place">一関市東山町付近 <span>38.935°N / 141.265°E</span></div><div class="time-block"><span>現在</span><time id="clock">--:--:--</time><small id="date">----/--/--</small></div><div class="update-block"><i aria-hidden="true"></i><span>更新 <time id="last-updated">未取得</time></span></div><button id="refresh-all" title="気象・カメラ・地震ビューアーを更新">↻ 更新</button><p class="notice">非公式モニター／避難判断は公式発表を確認</p></header>
 <main class="kiosk" id="main-screen">
 <section class="panel quake-view"><div class="panel-title"><h2><span class="red-dot"></span>リアルタイム地震ビューアー</h2><span>LIVE</span></div><iframe src="https://kotoho7.github.io/scratch-realtime-earthquake-viewer-page/" title="リアルタイム地震ビューアー" referrerpolicy="no-referrer" allowfullscreen></iframe></section>
